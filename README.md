@@ -86,3 +86,10 @@ GitHub: https://github.com/Sharif899
 Portfolio: https://0xninofi.vercel.app
 
 MIT licensed. Contributions welcome. See CONTRIBUTING.md.
+
+## Star And Contribute
+
+ClaimProof helps journalists and editors check whether a draft is supported by its sources before publishing. If it helps your newsroom or your learning, star the repo so other editors can find it.
+
+New contributors can start with a scoped issue labelled `good first issue`. Comment on the issue first so work is not duplicated.
+
