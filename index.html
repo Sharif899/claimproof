@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimProof</title>
+<meta name="description" content="Check every claim before you publish. ClaimProof tests whether an AI draft is supported by its sources.">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <img class="cover" id="coverImg" alt="ClaimProof cover art with a glass lens over checked documents">
+  <div class="heroText">
+    <p class="eyebrow">Free and open source newsroom workbench</p>
+    <h1>Check every claim before you publish</h1>
+    <p class="lede">Paste the source material and the AI draft. ClaimProof splits the draft into claims, matches each claim to its evidence, and flags invented numbers, missing names, flipped negation and quotes that are not in the source. It runs fully in your browser. Nothing you paste leaves this page.</p>
+    <div class="heroActions">
+      <a class="button primary" href="#workbench">Start checking</a>
+      <a class="button" href="https://github.com/Sharif899/claimproof">View source</a>
+    </div>
+    <ul class="proof">
+      <li>Deterministic engine, same code in tests and browser</li>
+      <li>Blind review mode with agreement scoring</li>
+      <li>Editor report export with a report fingerprint</li>
+    </ul>
+  </div>
+</header>
+
+<main id="workbench" class="wrap">
+  <section class="panel" aria-labelledby="inputTitle">
+    <h2 id="inputTitle">Your material</h2>
+    <div class="samples" role="group" aria-label="Sample cases">
+      <span>Try a sample case. Samples are invented for demonstration.</span>
+      <div id="sampleButtons"></div>
+    </div>
+    <div class="grid">
+      <label class="field">
+        <span>Source material</span>
+        <textarea id="source" rows="12" placeholder="Paste the document, transcript, report or notes the draft should be grounded in."></textarea>
+      </label>
+      <label class="field">
+        <span>AI draft to check</span>
+        <textarea id="draft" rows="12" placeholder="Paste the AI answer, summary or draft before it goes near publication."></textarea>
+      </label>
+    </div>
+    <div class="actions">
+      <button id="analyse" class="button primary" type="button">Check claims</button>
+      <button id="blindToggle" class="button" type="button" aria-pressed="false">Blind review off</button>
+      <button id="clear" class="button quiet" type="button">Clear</button>
+    </div>
+    <p class="note">Blind review hides every verdict until a reviewer grades each claim. Reveal then shows how often the reviewer and the engine agree. That agreement record is calibration evidence, not a trophy.</p>
+  </section>
+
+  <section id="results" class="panel hidden" aria-live="polite" aria-labelledby="resultTitle">
+    <h2 id="resultTitle">Editor report</h2>
+    <div id="summary" class="summary"></div>
+    <div id="claims"></div>
+    <div class="actions">
+      <button id="reveal" class="button primary hidden" type="button">Reveal verdicts</button>
+      <button id="exportMd" class="button" type="button">Download report</button>
+      <button id="exportJson" class="button" type="button">Download data</button>
+    </div>
+    <p id="fingerprint" class="note"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="howTitle">
+    <h2 id="howTitle">How the verdict works</h2>
+    <div class="cards">
+      <article><h3>Supported</h3><p>The closest source sentence carries the claim, and its numbers and names check out.</p></article>
+      <article><h3>Partly supported</h3><p>Some of the claim is carried by the source. A human must check the rest before publication.</p></article>
+      <article><h3>Unsupported</h3><p>No source sentence carries the claim. Treat it as invented until a source is found.</p></article>
+      <article><h3>Contradicted</h3><p>The closest source sentence says the opposite, usually through flipped negation.</p></article>
+    </div>
+    <p class="note">Honest limit. ClaimProof measures evidence strength against the source you provide. It cannot know whether the source itself is true, and it never declares a story true. The journalist remains the editor.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>ClaimProof by Sherif Olabode. Built on the same evaluation discipline as evalforgeservice: blind review, calibration and honest limits.</p>
+  <p><a href="https://github.com/Sharif899">GitHub</a> · <a href="https://0xninofi.vercel.app">Portfolio</a></p>
+</footer>
+
+<script src="cover.js"></script>
+<script src="engine.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
