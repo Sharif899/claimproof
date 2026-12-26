@@ -1,5 +1,9 @@
 # ClaimProof
 
+[![CI](https://github.com/Sharif899/claimproof/actions/workflows/ci.yml/badge.svg)](https://github.com/Sharif899/claimproof/actions/workflows/ci.yml)
+
+![ClaimProof cover](media/cover.webp)
+
 Check every claim before you publish.
 
 ClaimProof is a free open source workbench that helps journalists test
